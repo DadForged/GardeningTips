@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DadForged Gardening Tips</title>
+  <style>
+    :root {
+      --green-dark: #1b5e20;
+      --green-mid: #2e7d32;
+      --green-light: #4caf50;
+      --cream: #f8f5f0;
+      --soil: #5d4037;
+      --accent: #ff8f00;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: #222;
+      line-height: 1.5;
+    }
+    .banner {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      text-align: center;
+      padding: 1.4rem 1rem;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    }
+    .banner h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    .banner p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    section {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    h2 {
+      color: var(--green-dark);
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 3px solid var(--green-light);
+      padding-bottom: 0.35rem;
+    }
+    .map-wrap {
+      text-align: center;
+    }
+    .map-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    .map-note {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 0.6rem;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+      align-items: flex-end;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: var(--soil);
+    }
+    select {
+      padding: 0.55rem 0.75rem;
+      border: 2px solid #c8e6c9;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fafff9;
+      min-width: 180px;
+      cursor: pointer;
+    }
+    select:focus {
+      outline: none;
+      border-color: var(--green-mid);
+    }
+    button {
+      background: var(--green-mid);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: var(--green-dark);
+    }
+    .result {
+      margin-top: 1.2rem;
+      padding: 1rem 1.2rem;
+      background: #e8f5e9;
+      border-left: 5px solid var(--green-light);
+      border-radius: 0 8px 8px 0;
+      display: none;
+    }
+    .result.show { display: block; }
+    .result h3 {
+      color: var(--green-dark);
+      margin-bottom: 0.4rem;
+      font-size: 1.1rem;
+    }
+    .result p { margin: 0.25rem 0; }
+    .tip {
+      font-size: 0.88rem;
+      color: #555;
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+    .water-result {
+      background: #e3f2fd;
+      border-left-color: #2196f3;
+    }
+    .water-result h3 { color: #1565c0; }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      padding: 1rem;
+    }
+    @media (max-width: 560px) {
+      .form-row { flex-direction: column; align-items: stretch; }
+      select, button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="banner">
+    <h1>DadForged Gardening Tips</h1>
+    <p>Practical advice for growing food in your zone</p>
+  </header>
+
+  <div class="container">
+    <!-- Zone Map -->
+    <section class="map-wrap">
+      <h2>USDA Hardiness Zone Map</h2>
+      <img src="zones_map.jpg" alt="USDA Plant Hardiness Zone Map showing zones 2 through 10 across the United States">
+      <p class="map-note">Use this map to find your average annual low temperature zone (Zones 2–10). Your zone helps determine the best planting windows.</p>
+    </section>
+
+    <!-- Planting Time Finder -->
+    <section>
+      <h2>Find Your Best Planting Time</h2>
+      <p>Select a plant and your growth zone, then click the button for recommended planting windows.</p>
+      <div class="form-row">
+        <div>
+          <label for="plantSelect">Plant Type</label>
+          <select id="plantSelect">
+            <option value="">— Choose a plant —</option>
+            <option value="tomato">Tomato</option>
+            <option value="pepper">Bell / Chili Pepper</option>
+            <option value="cucumber">Cucumber</option>
+            <option value="bean">Green Bean / Bush Bean</option>
+            <option value="pea">Pea</option>
+            <option value="lettuce">Lettuce</option>
+            <option value="spinach">Spinach</option>
+            <option value="carrot">Carrot</option>
+            <option value="potato">Potato</option>
+            <option value="corn">Sweet Corn</option>
+            <option value="squash">Zucchini / Summer Squash</option>
+            <option value="broccoli">Broccoli</option>
+            <option value="cabbage">Cabbage</option>
+            <option value="onion">Onion</option>
+            <option value="garlic">Garlic</option>
+            <option value="basil">Basil</option>
+            <option value="radish">Radish</option>
+            <option value="kale">Kale</option>
+            <option value="beet">Beet</option>
+            <option value="strawberry">Strawberry</option>
+          </select>
+        </div>
+        <div>
+          <label for="zoneSelect">Growth Zone</label>
+          <select id="zoneSelect">
+            <option value="">— Choose zone —</option>
+            <option value="2">Zone 2 (−40°F to −50°F)</option>
+            <option value="3">Zone 3 (−30°F to −40°F)</option>
+            <option value="4">Zone 4 (−20°F to −30°F)</option>
+            <option value="5">Zone 5 (−10°F to −20°F)</option>
+            <option value="6">Zone 6 (0°F to −10°F)</option>
+            <option value="7">Zone 7 (10°F to 0°F)</option>
+            <option value="8">Zone 8 (20°F to 10°F)</option>
+            <option value="9">Zone 9 (30°F to 20°F)</option>
+            <option value="10">Zone 10 (40°F to 30°F)</option>
+          </select>
+        </div>
+        <div>
+          <button id="findBtn">Find Planting Time</button>
+        </div>
+      </div>
+      <div id="plantResult" class="result"></div>
+    </section>
+
+    <!-- Water Frequency -->
+    <section>
+      <h2>Water Frequency Guide</h2>
+      <p>Select a plant type to see typical watering needs. Always adjust for rainfall, soil type, and heat.</p>
+      <div class="form-row">
+        <div>
+          <label for="waterPlantSelect">Plant Type</label>
+          <select id="waterPlantSelect">
+            <option value="">— Choose a plant —</option>
+            <option value="tomato">Tomato</option>
+            <option value="pepper">Bell / Chili Pepper</option>
+            <option value="cucumber">Cucumber</option>
+            <option value="bean">Green Bean / Bush Bean</option>
+            <option value="pea">Pea</option>
+            <option value="lettuce">Lettuce</option>
+            <option value="spinach">Spinach</option>
+            <option value="carrot">Carrot</option>
+            <option value="potato">Potato</option>
+            <option value="corn">Sweet Corn</option>
+            <option value="squash">Zucchini / Summer Squash</option>
+            <option value="broccoli">Broccoli</option>
+            <option value="cabbage">Cabbage</option>
+            <option value="onion">Onion</option>
+            <option value="garlic">Garlic</option>
+            <option value="basil">Basil</option>
+            <option value="radish">Radish</option>
+            <option value="kale">Kale</option>
+            <option value="beet">Beet</option>
+            <option value="strawberry">Strawberry</option>
+          </select>
+        </div>
+      </div>
+      <div id="waterResult" class="result water-result"></div>
+    </section>
+  </div>
+
+  <footer>
+    DadForged Gardening Tips · Approximate guidelines based on USDA zones and common extension recommendations.<br>
+    Always check local frost dates and soil temperatures for best results.
+  </footer>
+
+  <script>
+    // Approximate last-frost windows by zone (median guidance)
+    const frostByZone = {
+      2: "late May to early June",
+      3: "mid to late May",
+      4: "early to mid May",
+      5: "late April to early May",
+      6: "mid to late April",
+      7: "early to mid April",
+      8: "late March to early April",
+      9: "February to early March",
+      10: "January or essentially frost-free"
+    };
+
+    // Planting recommendations keyed by plant → zone group advice
+    const plantingData = {
+      tomato: {
+        type: "warm",
+        tip: "Start seeds indoors 6–8 weeks before last frost. Transplant after soil is consistently warm (above 60°F).",
+        zones: {
+          "2-4": "Start indoors February–March. Transplant outdoors late May to early June after last frost.",
+          "5-6": "Start indoors March. Transplant mid-May after last frost.",
+          "7-8": "Start indoors February–March. Transplant mid-April.",
+          "9-10": "Can plant in late winter (Jan–Feb) or for a fall crop in August–September."
+        }
+      },
+      pepper: {
+        type: "warm",
+        tip: "Peppers need warmer soil than tomatoes. Start indoors 8–10 weeks before last frost.",
+        zones: {
+          "2-4": "Start indoors late February–March. Transplant early to mid June.",
+          "5-6": "Start indoors late February–March. Transplant late May.",
+          "7-8": "Start indoors February. Transplant mid to late April.",
+          "9-10": "Start in winter or plant for fall crop."
+        }
+      },
+      cucumber: {
+        type: "warm",
+        tip: "Direct sow or transplant after soil reaches 65–70°F. Sensitive to cold.",
+        zones: {
+          "2-4": "Direct sow or transplant early to mid June.",
+          "5-6": "Direct sow or transplant mid to late May.",
+          "7-8": "Direct sow or transplant mid to late April.",
+          "9-10": "Can sow as early as February–March; successive plantings possible."
+        }
+      },
+      bean: {
+        type: "warm",
+        tip: "Direct sow after last frost when soil is warm. Bush beans mature faster than pole types.",
+        zones: {
+          "2-4": "Sow late May to early June.",
+          "5-6": "Sow mid to late May.",
+          "7-8": "Sow mid to late April; succession sow through summer.",
+          "9-10": "Sow February–March and again in fall."
+        }
+      },
+      pea: {
+        type: "cool",
+        tip: "Cool-season crop. Plant as soon as soil can be worked. Heat causes them to stop producing.",
+        zones: {
+          "2-4": "Sow early to mid April (or as soon as soil is workable).",
+          "5-6": "Sow mid to late March.",
+          "7-8": "Sow February to early March; also plant for fall.",
+          "9-10": "Best as a fall/winter crop (October–January)."
+        }
+      },
+      lettuce: {
+        type: "cool",
+        tip: "Prefers cool weather. Succession plant every 2 weeks. Bolts in heat.",
+        zones: {
+          "2-4": "Sow or transplant April–May; again in late summer for fall.",
+          "5-6": "Sow March–April and August for fall.",
+          "7-8": "Sow February–March and September–October.",
+          "9-10": "Grow primarily fall through early spring; avoid peak summer heat."
+        }
+      },
+      spinach: {
+        type: "cool",
+        tip: "Very cold-tolerant. Plant early and again for fall harvest.",
+        zones: {
+          "2-4": "Sow as soon as soil is workable (April) and again in August.",
+          "5-6": "Sow March and August–September.",
+          "7-8": "Sow February and September–October.",
+          "9-10": "Excellent fall and winter crop."
+        }
+      },
+      carrot: {
+        type: "cool",
+        tip: "Direct sow. Keep soil evenly moist for germination. Thin seedlings.",
+        zones: {
+          "2-4": "Sow mid to late April through May.",
+          "5-6": "Sow April and again in July for fall.",
+          "7-8": "Sow March and August.",
+          "9-10": "Sow fall through winter for best quality."
+        }
+      },
+      potato: {
+        type: "cool",
+        tip: "Plant seed potatoes when soil is workable and about 45–50°F. Hill soil as plants grow.",
+        zones: {
+          "2-4": "Plant mid to late May.",
+          "5-6": "Plant mid to late April.",
+          "7-8": "Plant March to early April.",
+          "9-10": "Plant January–February; possible second crop in fall."
+        }
+      },
+      corn: {
+        type: "warm",
+        tip: "Needs warm soil (60°F+) and full sun. Plant in blocks for good pollination.",
+        zones: {
+          "2-4": "Sow early to mid June after soil warms.",
+          "5-6": "Sow mid to late May.",
+          "7-8": "Sow mid to late April; succession possible.",
+          "9-10": "Sow February–March and again later for continuous harvest."
+        }
+      },
+      squash: {
+        type: "warm",
+        tip: "Zucchini and summer squash grow fast. Direct sow or transplant after frost danger.",
+        zones: {
+          "2-4": "Sow or transplant early June.",
+          "5-6": "Sow or transplant late May.",
+          "7-8": "Sow or transplant mid to late April.",
+          "9-10": "Can plant early spring and again in late summer."
+        }
+      },
+      broccoli: {
+        type: "cool",
+        tip: "Start indoors or transplant. Benefits from cool weather for tight heads.",
+        zones: {
+          "2-4": "Start indoors March; transplant May. Fall crop from July starts.",
+          "5-6": "Start indoors February–March; transplant April. Fall crop possible.",
+          "7-8": "Spring and excellent fall crop (transplant late summer).",
+          "9-10": "Best as a fall/winter crop."
+        }
+      },
+      cabbage: {
+        type: "cool",
+        tip: "Similar to broccoli. Can handle light frost.",
+        zones: {
+          "2-4": "Transplant mid to late May; start fall crop mid-summer.",
+          "5-6": "Transplant April; fall crop from July.",
+          "7-8": "Spring and strong fall crop.",
+          "9-10": "Primarily fall and winter planting."
+        }
+      },
+      onion: {
+        type: "cool",
+        tip: "Plant sets or transplants early. Long-day varieties for northern zones, short-day for south.",
+        zones: {
+          "2-4": "Plant sets or transplants in May.",
+          "5-6": "Plant April.",
+          "7-8": "Plant March (or fall for overwintering in milder spots).",
+          "9-10": "Plant in fall for spring harvest (short-day types)."
+        }
+      },
+      garlic: {
+        type: "cool",
+        tip: "Almost always planted in fall for harvest the following summer.",
+        zones: {
+          "2-4": "Plant mid to late September–October.",
+          "5-6": "Plant October.",
+          "7-8": "Plant October–November.",
+          "9-10": "Plant November–December (or later in very mild areas)."
+        }
+      },
+      basil: {
+        type: "warm",
+        tip: "Very frost-sensitive. Wait until nights stay above 50°F.",
+        zones: {
+          "2-4": "Transplant early to mid June.",
+          "5-6": "Transplant late May.",
+          "7-8": "Transplant mid to late April.",
+          "9-10": "Can grow much of the year; protect from rare cold snaps."
+        }
+      },
+      radish: {
+        type: "cool",
+        tip: "Fast crop (3–4 weeks). Succession sow every 1–2 weeks in cool weather.",
+        zones: {
+          "2-4": "Sow April–May and again late summer.",
+          "5-6": "Sow March–May and August–September.",
+          "7-8": "Sow February–April and September–October.",
+          "9-10": "Excellent cool-season crop; avoid summer heat."
+        }
+      },
+      kale: {
+        type: "cool",
+        tip: "Extremely cold-hardy. Flavor often improves after frost.",
+        zones: {
+          "2-4": "Transplant or sow May; fall crop from July.",
+          "5-6": "Spring and strong fall crop.",
+          "7-8": "Spring and fall/winter.",
+          "9-10": "Primarily fall through spring."
+        }
+      },
+      beet: {
+        type: "cool",
+        tip: "Direct sow. Both roots and greens are edible.",
+        zones: {
+          "2-4": "Sow mid to late April–May.",
+          "5-6": "Sow April and July–August for fall.",
+          "7-8": "Sow March and August–September.",
+          "9-10": "Fall through winter for best quality."
+        }
+      },
+      strawberry: {
+        type: "cool",
+        tip: "Plant bare-root or potted plants in early spring. June-bearing vs everbearing types differ.",
+        zones: {
+          "2-4": "Plant early to mid May as soil warms.",
+          "5-6": "Plant April.",
+          "7-8": "Plant March; fall planting also works in milder areas.",
+          "9-10": "Plant fall or winter for best establishment."
+        }
+      }
+    };
+
+    // Watering guidelines
+    const waterData = {
+      tomato: {
+        freq: "Deep water 1–2 times per week (about 1–1.5 inches total).",
+        notes: "Keep moisture consistent once fruit sets to prevent blossom-end rot and cracking. Avoid wetting foliage."
+      },
+      pepper: {
+        freq: "Deep water about once a week (1–1.5 inches).",
+        notes: "Consistent moisture during flowering and fruit set improves yields. Do not let soil dry out completely."
+      },
+      cucumber: {
+        freq: "1–2 times per week, more often in hot weather (up to 1–2 inches).",
+        notes: "Irregular watering can cause bitter fruit. Mulch helps retain moisture."
+      },
+      bean: {
+        freq: "About once a week (1 inch), increase slightly during flowering and pod set.",
+        notes: "Avoid overhead watering when possible to reduce disease."
+      },
+      pea: {
+        freq: "1–2 times per week while growing and podding.",
+        notes: "Keep soil evenly moist; dry spells reduce pod fill."
+      },
+      lettuce: {
+        freq: "2 times per week (or more in heat) — shallow-rooted.",
+        notes: "Even moisture prevents bitterness and bolting. Do not let soil dry out."
+      },
+      spinach: {
+        freq: "About twice a week.",
+        notes: "Consistent moisture keeps leaves tender and delays bolting."
+      },
+      carrot: {
+        freq: "1–2 times per week with even moisture.",
+        notes: "Uneven watering can cause forked or cracked roots. Keep soil from crusting at germination."
+      },
+      potato: {
+        freq: "1–2 times per week, especially during flowering and tuber formation.",
+        notes: "Even moisture is important; fluctuations can cause hollow heart or scab."
+      },
+      corn: {
+        freq: "Deep water 1–2 times per week (1.5–2 inches during tasseling and ear fill).",
+        notes: "Critical moisture periods are silking and ear development."
+      },
+      squash: {
+        freq: "1–2 times per week (more in heat).",
+        notes: "Water at the base. Large leaves transpire a lot; mulch is very helpful."
+      },
+      broccoli: {
+        freq: "1–2 times per week, keep soil consistently moist.",
+        notes: "Especially important during head formation."
+      },
+      cabbage: {
+        freq: "1–2 times per week.",
+        notes: "Consistent moisture prevents splitting of heads."
+      },
+      onion: {
+        freq: "About once a week while bulbs are forming; reduce as tops begin to fall over.",
+        notes: "Stop watering when tops yellow and fall to improve storage quality."
+      },
+      garlic: {
+        freq: "Moderate; about 1 inch per week in spring growth. Reduce as bulbs mature.",
+        notes: "Planted in fall; water less in winter. Stop watering a few weeks before harvest."
+      },
+      basil: {
+        freq: "1–2 times per week; keep soil lightly moist but not soggy.",
+        notes: "Does not like to dry out completely, especially in containers."
+      },
+      radish: {
+        freq: "2 times per week or keep top inch of soil moist.",
+        notes: "Fast growth needs steady moisture to avoid woody or pithy roots."
+      },
+      kale: {
+        freq: "1–2 times per week.",
+        notes: "Fairly drought-tolerant once established but produces better with regular water."
+      },
+      beet: {
+        freq: "1–2 times per week with even moisture.",
+        notes: "Consistent water prevents tough or cracked roots."
+      },
+      strawberry: {
+        freq: "1–2 times per week, especially during flowering and fruiting.",
+        notes: "Keep fruit dry if possible (drip or soaker hose preferred) to reduce rot."
+      }
+    };
+
+    function getZoneGroup(zone) {
+      const z = parseInt(zone, 10);
+      if (z <= 4) return "2-4";
+      if (z <= 6) return "5-6";
+      if (z <= 8) return "7-8";
+      return "9-10";
+    }
+
+    document.getElementById("findBtn").addEventListener("click", function () {
+      const plant = document.getElementById("plantSelect").value;
+      const zone = document.getElementById("zoneSelect").value;
+      const resultEl = document.getElementById("plantResult");
+
+      if (!plant || !zone) {
+        resultEl.innerHTML = "<p>Please select both a plant type and a growth zone.</p>";
+        resultEl.classList.add("show");
+        return;
+      }
+
+      const data = plantingData[plant];
+      const group = getZoneGroup(zone);
+      const advice = data.zones[group];
+      const frost = frostByZone[zone];
+      const plantName = document.getElementById("plantSelect").options[document.getElementById("plantSelect").selectedIndex].text;
+
+      resultEl.innerHTML = `
+        <h3>${plantName} — Zone ${zone}</h3>
+        <p><strong>Typical last frost window in Zone ${zone}:</strong> ${frost}</p>
+        <p><strong>Recommended planting:</strong> ${advice}</p>
+        <p class="tip">${data.tip}</p>
+        <p class="tip">These are general guidelines. Local microclimates, elevation, and yearly weather can shift dates by 1–3 weeks. Check your specific last-frost date for best accuracy.</p>
+      `;
+      resultEl.classList.add("show");
+    });
+
+    document.getElementById("waterPlantSelect").addEventListener("change", function () {
+      const plant = this.value;
+      const resultEl = document.getElementById("waterResult");
+
+      if (!plant) {
+        resultEl.classList.remove("show");
+        return;
+      }
+
+      const data = waterData[plant];
+      const plantName = this.options[this.selectedIndex].text;
+
+      resultEl.innerHTML = `
+        <h3>${plantName} — Watering Guide</h3>
+        <p><strong>How often:</strong> ${data.freq}</p>
+        <p>${data.notes}</p>
+        <p class="tip">Most vegetable gardens need roughly 1 inch of water per week from rain + irrigation combined. Water deeply and less often rather than daily light sprinkles. Mulch helps a lot. Always check soil moisture a few inches down before watering.</p>
+      `;
+      resultEl.classList.add("show");
+    });
+  </script>
+</body>
+</html>
